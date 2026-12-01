@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 
 const stats = [
   { value: '9 of 9', label: 'wrong claims caught on a live line' },
@@ -6,7 +6,32 @@ const stats = [
   { value: '0', label: 'line stops for a model change' },
 ];
 
+const loops = [
+  {
+    src: '/videos/hero-car-loop-20s.mp4',
+    poster: '/images/hero-car-poster.jpg',
+    left: 'Lane departure as installed · every claim warned',
+    right: 'Same frames with Edgeble · every claim judged',
+    body:
+      'A Honda Jazz in Hyderabad, November 2026. Left, lane departure as installed. Right, the same frames with the runtime beside the model: each claim checked against the lane edge\u2019s own continuity before it becomes a warning, confirmed, written to the ledger. The real lane changes are still warned on both sides.',
+    label: 'On-device correction on the road: left lane departure as installed, right the same frames with each claim judged by the runtime.',
+  },
+  {
+    src: '/videos/hero-line-loop.mp4',
+    poster: '/images/hero-line-poster.jpg',
+    left: 'Model as installed · good batteries rejected',
+    right: 'Same frames with Edgeble · corrected in 13 ms',
+    body:
+      'A battery line in production, October 2026. Left, the installed model rejects good batteries. Right, the same frames with the runtime beside the model. Battery 19 is a real defect and both reject it.',
+    label: 'On-device correction on a battery line: left the installed model rejecting good batteries, right the same frames corrected by the runtime.',
+  },
+];
+
 const Hero = () => {
+  const [i, setI] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const loop = loops[i];
+  const next = () => setI((k) => (k + 1) % loops.length);
   return (
     <section id="home" className="relative bg-site pt-36 pb-16 md:pt-44 md:pb-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,24 +51,34 @@ const Hero = () => {
 
         <div className="mt-12 md:mt-16 animate-fadeIn animation-delay-300">
           <div className="grid grid-cols-2 gap-4 text-sm sm:text-lg uppercase tracking-[0.16em] mb-3">
-            <span className="text-white/70">Model as installed · good batteries rejected</span>
-            <span className="text-[var(--edgeble-green)]">Same frames with Edgeble · corrected in 13 ms</span>
+            <span className="text-white/70">{loop.left}</span>
+            <span className="text-[var(--edgeble-green)]">{loop.right}</span>
           </div>
           <video
+            key={loop.src}
+            ref={videoRef}
             className="w-full rounded-xl border border-white/10 bg-black"
-            src="/videos/hero-line-loop.mp4"
-            poster="/images/hero-line-poster.jpg"
+            src={loop.src}
+            poster={loop.poster}
             autoPlay
             muted
-            loop
             playsInline
             preload="metadata"
-            aria-label="On-device correction on a battery line: left the installed model rejecting good batteries, right the same frames corrected by the runtime in 13 ms"
+            onEnded={next}
+            aria-label={loop.label}
           />
-          <p className="mt-3 text-lg md:text-xl text-white/70">
-            A battery line in production, October 2026. Left, the installed model rejects good batteries.
-            Right, the same frames with the runtime beside the model. Battery 19 is a real defect and both reject it.
-          </p>
+          <p className="mt-3 text-lg md:text-xl text-white/70">{loop.body}</p>
+          <div className="mt-3 flex gap-2">
+            {loops.map((l, k) => (
+              <button
+                key={l.src}
+                type="button"
+                onClick={() => setI(k)}
+                aria-label={k === 0 ? 'Show the road loop' : 'Show the line loop'}
+                className={`h-2 w-8 rounded-full ${k === i ? 'bg-[var(--edgeble-green)]' : 'bg-white/25'}`}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-white/10 pt-8 animate-fadeIn animation-delay-600">
