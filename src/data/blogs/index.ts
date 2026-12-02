@@ -18,8 +18,10 @@ import edgeAiTaipei2026 from "./edgeAiTaipei2026";
 import qualcommDragonwing2026 from "./qualcommDragonwing2026";
 import embeddedworldIndia2026 from "./embeddedworldIndia2026";
 import embeddedworldIndia2026Booth from "./embeddedworldIndia2026Booth";
+import adasShow2026 from "./adasShow2026";
 
 export const NEW_BLOGS = [
+	adasShow2026,
 	embeddedworldIndia2026,
 	embeddedworldIndia2026Booth,
 	qualcommDragonwing2026,

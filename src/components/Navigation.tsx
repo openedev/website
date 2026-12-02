@@ -93,14 +93,14 @@ const Navigation = () => {
           <span className="h-4 w-px bg-white/20 flex-shrink-0" aria-hidden="true" />
 
           <a
-            href="/blog/embeddedworld-india-2026-booth"
+            href="/blog/adas-show-2026"
             className="inline-flex items-center gap-2 flex-shrink-0 hover:text-white/90 transition-colors"
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#77DB89] opacity-75 animate-ping" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#77DB89]" />
             </span>
-            <span>Live: Correction on physical bench &mdash; EmbeddedWorld India 2026</span>
+            <span>Live: Correction on the moving scene &mdash; THE ADAS SHOW 2026, Pune, 3 December</span>
           </a>
         </div>
       </div>
