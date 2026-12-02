@@ -8,13 +8,13 @@ const stats = [
 
 const loops = [
   {
-    src: '/videos/hero-car-loop-20s.mp4',
+    src: '/videos/hero-car-loop-34s.mp4',
     poster: '/images/hero-car-poster.jpg',
-    left: 'Lane departure as installed · every claim warned',
-    right: 'Same frames with Edgeble · every claim judged',
+    left: 'Driver monitoring as installed · the alarm fires',
+    right: 'Same frames with Edgeble · held, confirmed, written',
     body:
-      'A Honda Jazz in Hyderabad, November 2026. Left, lane departure as installed. Right, the same frames with the runtime beside the model: each claim checked against the lane edge\u2019s own continuity before it becomes a warning, confirmed, written to the ledger. The real lane changes are still warned on both sides.',
-    label: 'On-device correction on the road: left lane departure as installed, right the same frames with each claim judged by the runtime.',
+      'Two cars in Hyderabad, late 2026, each recording replayed twice through the same engine. Left, the function as installed. Right, the same frames with the runtime beside the model: the drowsiness alarm held on evidence, the real lane change confirmed, every verdict written to the ledger.',
+    label: 'On-device correction on the road: left driver monitoring and lane departure as installed, right the same frames with each claim judged by the runtime.',
   },
   {
     src: '/videos/hero-line-loop.mp4',
@@ -67,7 +67,7 @@ const Hero = () => {
             onEnded={next}
             aria-label={loop.label}
           />
-          <p className="mt-3 text-lg md:text-xl text-white/70">{loop.body}</p>
+          <p className="mt-3 text-lg md:text-xl text-white/70 min-h-[6.5rem] md:min-h-[5.25rem]">{loop.body}</p>
           <div className="mt-3 flex gap-2">
             {loops.map((l, k) => (
               <button
